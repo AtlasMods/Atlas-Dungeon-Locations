@@ -6,6 +6,14 @@ Copyright 2011 ~ 2026 - Arith Hsu, Atlas Team
 
 ## Change Log
 
+## v1.55.01 (Dec. 16, 2026)
+
+- Added dungeon nodes to Classic Forever maps
+  - Alcaz Prison
+  - Blackmaw Hold
+  - The Drowned City
+  - The Shaper's Terrace
+
 ## v1.55.00 (Dec. 01, 2026)
 
 - TOC update to support WoW 12.1.7
@@ -17,7 +25,7 @@ Copyright 2011 ~ 2026 - Arith Hsu, Atlas Team
   - Added coordinates
   - Added new dungeons' location: 
     - Ruins of Lordaeron
-    - City of Dalaran, 
+    - City of Dalaran
     - Excavation Site: Wetlands
     - Hall of Thanes
     - Krol'dok Stronghold
