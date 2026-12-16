@@ -48,8 +48,6 @@ local R_PAREN = ALC["R-Parenthesis"]
 -- Optional fields: level, sep ("Slash" instead of COMMA between zones),
 -- after (extra id-less sub rows: { name, zone or nil, level = "x-y" })
 local east_data = {
-	{ id = 10001, color = BLUE, label = "A", name = "Alterac Valley", zones = { "Hillsbrad Foothills" } },
-	{ id = 10002, color = BLUE, label = "B", name = "Arathi Basin", zones = { "Arathi Highlands" } },
 	{ id = 20001, color = WHIT, label = "1", name = "Scarlet Monastery", zones = { "Tirisfal Glades" }, level = "36-44" },
 	{ id = 20002, color = WHIT, label = "2", name = "Ruins of Lordaeron", zones = { "Tirisfal Glades" }, level = "15-20" },
 	{ id = 20003, color = WHIT, label = "3", name = "Shadowfang Keep", zones = { "Silverpine Forest" }, level = "22-30" },
@@ -60,7 +58,8 @@ local east_data = {
 	{ id = 20008, color = WHIT, label = "8", name = "Hall of Thanes", zones = { "Ironforge", "Dun Morogh" }, level = "13-18" },
 	{ id = 20009, color = WHIT, label = "9", name = "Gnomeregan", zones = { "Dun Morogh" }, level = "29-38" },
 	{ id = 20010, color = WHIT, label = "10", name = "Uldaman", zones = { "Badlands" }, level = "41-51" },
-	{ id = 20011, color = WHIT, label = "11", name = "Blackrock Mountain", zones = { "Searing Gorge", "Burning Steppes" }, sep = "Slash",
+	{ id = 20011, color = WHIT, label = "11", name = "Krol'dok Stronghold", zones = { "Riverglades" }, level = "40-45" },
+	{ id = 20012, color = WHIT, label = "12", name = "Blackrock Mountain", zones = { "Searing Gorge", "Burning Steppes" }, sep = "Slash",
 		after = {
 			{ "Blackrock Depths", nil, level = "52-60" },
 			{ "Lower Blackrock Spire", nil, level = "55-60" },
@@ -69,26 +68,28 @@ local east_data = {
 			{ "Blackwing Lair", "Upper Blackrock Spire", level = "60" },
 		},
 	},
-	{ id = 20012, color = WHIT, label = "12", name = "The Stockade", zones = { "Stormwind City" }, level = "24-32" },
-	{ id = 20013, color = WHIT, label = "13", name = "The Deadmines", zones = { "Westfall" }, level = "17-26" },
-	{ id = 20014, color = WHIT, label = "14", name = "Sunken Temple", zones = { "Swamp of Sorrows" }, level = "50-60" },
-	{ id = 20015, color = WHIT, label = "15", name = "Zul'Gurub", zones = { "Northern Stranglethorn" }, level = "60" },
-	{ id = 20016, color = WHIT, label = "16", name = "Krol'dok Stronghold", zones = { "Riverglades" }, level = "40-45" }
+	{ id = 20013, color = WHIT, label = "13", name = "Stormwind Stockades", zones = { "Stormwind City" }, level = "24-32" },
+	{ id = 20014, color = WHIT, label = "14", name = "The Deadmines", zones = { "Westfall" }, level = "17-26" },
+	{ id = 20015, color = WHIT, label = "15", name = "Sunken Temple", zones = { "Swamp of Sorrows" }, level = "50-60" },
+	{ id = 20016, color = WHIT, label = "16", name = "Zul'Gurub", zones = { "Northern Stranglethorn" }, level = "60" },
+	{ id = 20017, color = WHIT, label = "17", name = "The Drowned City", zones = { "Stranglethorn Vale" }, level = "35-40" },
 }
 
 local west_data = {
-	{ id = 10001, color = BLUE, label = "A", name = "Warsong Gulch", zones = { "Ashenvale" } },
 	{ id = 20001, color = WHIT, label = "1", name = "Blackfathom Deeps", zones = { "Ashenvale" }, level = "24-32" },
-	{ id = 20002, color = WHIT, label = "2", name = "Ragefire Chasm", zones = { "Orgrimmar" }, level = "13-18" },
-	{ id = 20003, color = WHIT, label = "3", name = "Wailing Caverns", zones = { "Northern Barrens" }, level = "17-24" },
-	{ id = 20004, color = WHIT, label = "4", name = "Maraudon", zones = { "Desolace" }, level = "46-55" },
-	{ id = 20005, color = WHIT, label = "5", name = "Dire Maul", zones = { "Feralas" }, level = "54-60" },
-	{ id = 20006, color = WHIT, label = "6", name = "Razorfen Kraul", zones = { "Southern Barrens" }, level = "29-38" },
-	{ id = 20007, color = WHIT, label = "7", name = "Razorfen Downs", zones = { "Thousand Needles" }, level = "37-46" },
-	{ id = 20008, color = WHIT, label = "8", name = "Onyxia's Lair", zones = { "Dustwallow Marsh" }, level = "60" },
-	{ id = 20009, color = WHIT, label = "9", name = "Zul'Farrak", zones = { "Tanaris" }, level = "44-54" },
-	{ id = 20010, color = WHIT, label = "10", name = "Temple of Ahn'Qiraj", zones = { "Silithus" }, level = "60" },
-	{ id = 20011, color = WHIT, label = "11", name = "Ruins of Ahn'Qiraj", zones = { "Silithus" }, level = "60" },
+	{ id = 20002, color = WHIT, label = "2", name = "Blackmaw Hold", zones = { "Azshara" }, level = "55-60" },
+	{ id = 20003, color = WHIT, label = "3", name = "Ragefire Chasm", zones = { "Orgrimmar" }, level = "13-18" },
+	{ id = 20004, color = WHIT, label = "4", name = "Wailing Caverns", zones = { "Northern Barrens" }, level = "17-24" },
+	{ id = 20005, color = WHIT, label = "5", name = "Maraudon", zones = { "Desolace" }, level = "46-55" },
+	{ id = 20006, color = WHIT, label = "6", name = "Alcaz Prison", zones = { "Dustwallow Marsh" }, level = "48-53" },
+	{ id = 20007, color = WHIT, label = "7", name = "Onyxia's Lair", zones = { "Dustwallow Marsh" }, level = "60" },
+	{ id = 20008, color = WHIT, label = "8", name = "Razorfen Downs", zones = { "Thousand Needles" }, level = "37-46" },
+	{ id = 20009, color = WHIT, label = "9", name = "Razorfen Kraul", zones = { "Southern Barrens" }, level = "29-38" },
+	{ id = 20010, color = WHIT, label = "10", name = "Dire Maul", zones = { "Feralas" }, level = "54-60" },
+	{ id = 20011, color = WHIT, label = "11", name = "Zul'Farrak", zones = { "Tanaris" }, level = "44-54" },
+	{ id = 20012, color = WHIT, label = "12", name = "The Shaper's Terrace", zones = { "Un'Goro Crater" }, level = "58-60" },
+	{ id = 20013, color = WHIT, label = "13", name = "Temple of Ahn'Qiraj", zones = { "Silithus" }, level = "60" },
+	{ id = 20014, color = WHIT, label = "14", name = "Ruins of Ahn'Qiraj", zones = { "Silithus" }, level = "60" },
 }
 
 local function BuildMapRows(source)
@@ -136,20 +137,18 @@ horde.coords = {}
 data.maps = {
 	DLEast_Forever = BuildMap(BZ["Eastern Kingdoms"], east_data, {
 		{ "" },
-		{ BLUE..L["Blue"]..ALC["Colon"]..ORNG..BATTLEGROUNDS },
+--		{ BLUE..L["Blue"]..ALC["Colon"]..ORNG..BATTLEGROUNDS },
 		{ WHIT..L["White"]..ALC["Colon"]..ORNG..L["Instances"] },
 	}),
 	DLWest_Forever = BuildMap(BZ["Kalimdor"], west_data, {
 		{ "" },
-		{ BLUE..L["Blue"]..ALC["Colon"]..ORNG..BATTLEGROUNDS },
+--		{ BLUE..L["Blue"]..ALC["Colon"]..ORNG..BATTLEGROUNDS },
 		{ WHIT..L["White"]..ALC["Colon"]..ORNG..L["Instances"] },
 	}),
 }
 
 data.coords = {
     DLEast_Forever = {
-        { "A", 10001, 248, 112 }, -- blue
-        { "B", 10002, 304, 161 }, -- blue
         { "1", 20001, 246, 60 }, -- white
         { "2", 20002, 238, 80 }, -- white
         { "3", 20003, 190, 130 }, -- white
@@ -160,25 +159,29 @@ data.coords = {
         { "8", 20008, 250, 244 }, -- white
         { "9", 20009, 209, 251 }, -- white
         { "10", 20010, 301, 277 }, -- white
-        { "11", 20011, 253, 308 }, -- white
-        { "12", 20012, 205, 334 }, -- white
-        { "13", 20013, 190, 395 }, -- white
-        { "14", 20014, 309, 371 }, -- white
-        { "15", 20015, 262, 411 }, -- white
-        { "16", 20016, 327, 300 }, -- white
+        { "11", 20011, 327, 302 }, -- white
+        { "12", 20012, 253, 308 }, -- white
+        { "13", 20013, 205, 334 }, -- white
+        { "14", 20014, 190, 395 }, -- white
+        { "15", 20015, 309, 371 }, -- white
+        { "16", 20016, 262, 411 }, -- white
+        { "17", 20017, 202, 422 }, -- white
     },
     DLWest_Forever = {
-        { "A", 10001, 273, 227 }, -- blue
         { "1", 20001, 210, 171 }, -- white
-        { "2", 20002, 325, 220 }, -- white
-        { "3", 20003, 274, 276 }, -- white
-        { "4", 20004, 171, 292 }, -- white
-        { "5", 20005, 198, 346 }, -- white
-        { "6", 20006, 258, 354 }, -- white
-        { "7", 20007, 277, 363 }, -- white
-        { "8", 20008, 307, 355 }, -- white
-        { "9", 20009, 286, 402 }, -- white
-        { "10", 20010, 177, 449 }, -- white
-        { "11", 20011, 188, 465 }, -- white
+        { "2", 20002, 334, 163 }, -- white
+        { "3", 20003, 325, 220 }, -- white
+        { "4", 20004, 274, 276 }, -- white
+        { "5", 20005, 161, 293 }, -- white
+        { "6", 20006, 334, 318 }, -- white
+        { "7", 20007, 305, 363 }, -- white
+        { "8", 20008, 277, 363 }, -- white
+        { "9", 20009, 258, 357 }, -- white
+        { "10", 20010, 194, 351 }, -- white
+        { "11", 20011, 283, 406 }, -- white
+        { "12", 20012, 239, 402 }, -- white
+        { "13", 20013, 177, 449 }, -- white
+        { "14", 20014, 188, 465 }, -- white
     },
+
 }
